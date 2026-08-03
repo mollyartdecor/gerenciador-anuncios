@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Autorização — Gerenciador de Anúncios</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .card {
+            width: min(520px, 100%);
+            padding: 32px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+            text-align: center;
+        }
+
+        .logo {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 20px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #8f75c8;
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 24px;
+        }
+
+        p {
+            margin: 8px 0;
+            line-height: 1.55;
+            color: #667085;
+        }
+
+        .status {
+            margin-top: 22px;
+            padding: 14px;
+            border-radius: 10px;
+            background: #f2f4f7;
+            color: #344054;
+        }
+
+        .status.success {
+            background: #ecfdf3;
+            color: #067647;
+        }
+
+        .status.error {
+            background: #fef3f2;
+            color: #b42318;
+        }
+
+        .actions {
+            display: none;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        button {
+            min-height: 42px;
+            padding: 10px 18px;
+            border: 1px solid #d0d5dd;
+            border-radius: 9px;
+            background: white;
+            color: #344054;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button.primary {
+            border-color: #2788cc;
+            background: #2788cc;
+            color: white;
+        }
+
+        .warning {
+            margin-top: 22px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+        <div class="logo">MA</div>
+
+        <h1>Gerenciador de Anúncios</h1>
+
+        <p id="message">
+            Página de retorno do Mercado Livre configurada.
+        </p>
+
+        <div id="status" class="status">
+            Aguardando autorização.
+        </div>
+
+        <div id="actions" class="actions">
+            <button id="openAppButton" class="primary" type="button">
+                Abrir Gerenciador de Anúncios
+            </button>
+
+            <button id="copyCodeButton" type="button">
+                Copiar código
+            </button>
+        </div>
+
+        <p class="warning">
+            Não compartilhe o endereço desta página enquanto uma autorização estiver em andamento.
+        </p>
+    </main>
+
+    <script>
+        const parameters = new URLSearchParams(window.location.search);
+
+        const code = parameters.get("code");
+        const state = parameters.get("state");
+        const error = parameters.get("error");
+        const errorDescription = parameters.get("error_description");
+
+        const message = document.getElementById("message");
+        const status = document.getElementById("status");
+        const actions = document.getElementById("actions");
+        const openAppButton = document.getElementById("openAppButton");
+        const copyCodeButton = document.getElementById("copyCodeButton");
+
+        if (error) {
+            message.textContent = "O Mercado Livre não concluiu a autorização.";
+            status.textContent = errorDescription || error;
+            status.className = "status error";
+        } else if (code) {
+            message.textContent =
+                "A autorização foi recebida. Você já pode retornar ao aplicativo.";
+
+            status.textContent = "Conta autorizada com sucesso.";
+            status.className = "status success";
+            actions.style.display = "flex";
+
+            const appParameters = new URLSearchParams();
+            appParameters.set("code", code);
+
+            if (state) {
+                appParameters.set("state", state);
+            }
+
+            openAppButton.addEventListener("click", () => {
+                window.location.href =
+                    "gerenciadoranuncios://oauth/mercadolivre?" +
+                    appParameters.toString();
+            });
+
+            copyCodeButton.addEventListener("click", async () => {
+                try {
+                    await navigator.clipboard.writeText(code);
+                    copyCodeButton.textContent = "Código copiado";
+                } catch {
+                    copyCodeButton.textContent = "Não foi possível copiar";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
