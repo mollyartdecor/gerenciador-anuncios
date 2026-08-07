@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Autorização Shopee — Gerenciador de Anúncios</title>
+  <style>
+    :root { color-scheme: light; font-family: "Segoe UI", Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4f7fb; color: #243247; }
+    main { width: min(92vw, 520px); padding: 36px; border: 1px solid #dce5ef; border-radius: 18px; background: #fff; box-shadow: 0 16px 42px rgba(31, 57, 89, .10); text-align: center; }
+    .mark { width: 66px; height: 66px; margin: 0 auto 20px; display: grid; place-items: center; border-radius: 18px; background: #eaf2ff; color: #2c69b7; font-size: 26px; font-weight: 700; }
+    h1 { margin: 0 0 12px; font-size: 24px; }
+    p { margin: 0 0 24px; line-height: 1.55; color: #56657a; }
+    button { width: 100%; min-height: 46px; border: 0; border-radius: 10px; background: #3478c9; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    button:hover { background: #2868b3; }
+    .error { color: #a43d3d; }
+    small { display: block; margin-top: 18px; color: #78869a; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">GA</div>
+    <h1 id="title">Concluindo autorização</h1>
+    <p id="message">Aguarde enquanto o Gerenciador de Anúncios é aberto.</p>
+    <button id="openApp" type="button">Abrir o Gerenciador de Anúncios</button>
+    <small>Esta página não armazena suas informações de acesso.</small>
+  </main>
+  <script>
+    (() => {
+      const allowed = new Set(["code", "shop_id", "error", "message"]);
+      const incoming = new URLSearchParams(window.location.search);
+      const outgoing = new URLSearchParams();
+      for (const [key, value] of incoming) {
+        if (allowed.has(key)) outgoing.append(key, value);
+      }
+
+      const button = document.getElementById("openApp");
+      const title = document.getElementById("title");
+      const message = document.getElementById("message");
+      const hasSuccess = outgoing.has("code") && outgoing.has("shop_id");
+      const hasError = outgoing.has("error");
+
+      if (!hasSuccess && !hasError) {
+        title.textContent = "Retorno incompleto";
+        title.className = "error";
+        message.textContent = "A Shopee não enviou as informações necessárias. Volte ao Gerenciador e tente conectar novamente.";
+        button.hidden = true;
+        return;
+      }
+
+      const appUrl = `gerenciadoranuncios://oauth/shopee?${outgoing.toString()}`;
+      const openApp = () => { window.location.href = appUrl; };
+      button.addEventListener("click", openApp);
+      window.setTimeout(openApp, 350);
+    })();
+  </script>
+</body>
+</html>
