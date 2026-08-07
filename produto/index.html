@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apresentação do Gerenciador de Anúncios, aplicativo interno para gestão de anúncios em marketplaces.">
+  <title>Gerenciador de Anúncios</title>
+  <style>
+    :root { --navy:#12336a; --blue:#456da8; --orange:#ff6545; --ink:#172033; --muted:#60708b; --line:#dce3ed; --soft:#f5f8fc; }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--ink); background:#fff; font:16px/1.6 "Segoe UI", Arial, sans-serif; }
+    .wrap { width:min(1080px, calc(100% - 40px)); margin:auto; }
+    header { border-bottom:1px solid var(--line); background:#fff; }
+    header .wrap { display:flex; align-items:center; gap:14px; padding:18px 0; }
+    header img { width:52px; height:52px; object-fit:contain; }
+    header strong { font-size:20px; color:var(--navy); }
+    .hero { background:linear-gradient(135deg, #f7faff 0%, #eef4fc 100%); padding:72px 0; }
+    .hero .wrap { display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:56px; }
+    h1 { margin:0 0 18px; color:var(--navy); font-size:clamp(36px, 5vw, 58px); line-height:1.08; letter-spacing:-1.5px; }
+    .lead { margin:0; max-width:650px; color:var(--muted); font-size:20px; }
+    .mark { display:flex; justify-content:center; }
+    .mark img { width:min(100%, 360px); border-radius:28px; box-shadow:0 18px 55px rgba(18,51,106,.12); }
+    section { padding:68px 0; }
+    h2 { margin:0 0 12px; color:var(--navy); font-size:30px; }
+    .intro { max-width:780px; margin:0 0 34px; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .card { padding:26px; border:1px solid var(--line); border-radius:16px; background:#fff; }
+    .card b { display:block; margin-bottom:8px; color:var(--navy); font-size:18px; }
+    .card p { margin:0; color:var(--muted); }
+    .interface { background:var(--soft); }
+    .shot { display:block; width:min(100%, 720px); margin:30px auto 0; border:1px solid var(--line); border-radius:18px; box-shadow:0 14px 35px rgba(18,51,106,.10); }
+    .note { width:min(100%, 820px); margin:28px auto 0; padding:18px 22px; border-left:4px solid var(--orange); background:#fff; color:var(--muted); }
+    footer { padding:28px 0; border-top:1px solid var(--line); color:var(--muted); text-align:center; font-size:14px; }
+    @media (max-width:760px) { .hero .wrap { grid-template-columns:1fr; } .mark { order:-1; } .mark img { width:240px; } .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><img src="assets/logo.png" alt="Logotipo"><strong>Gerenciador de Anúncios</strong></div></header>
+  <main>
+    <div class="hero"><div class="wrap">
+      <div><h1>Gestão organizada de anúncios em marketplaces</h1><p class="lead">Aplicativo interno para Windows, desenvolvido para centralizar anúncios, variações, imagens e sincronizações da loja.</p></div>
+      <div class="mark"><img src="assets/logo.png" alt="Marca Gerenciador de Anúncios"></div>
+    </div></div>
+    <section><div class="wrap">
+      <h2>Sobre o aplicativo</h2>
+      <p class="intro">O Gerenciador de Anúncios é uma ferramenta de uso próprio do vendedor. Sua integração com a Shopee permite autorizar a loja e consultar os dados necessários para organizar e atualizar anúncios com segurança.</p>
+      <div class="grid">
+        <div class="card"><b>Anúncios e variações</b><p>Centralização de produtos, identificadores, SKUs, status e variações.</p></div>
+        <div class="card"><b>Imagens organizadas</b><p>Gerenciamento da biblioteca e das posições das imagens de cada produto.</p></div>
+        <div class="card"><b>Sincronização controlada</b><p>Atualização de dados sem duplicidade e com confirmação antes de qualquer envio.</p></div>
+      </div>
+    </div></section>
+    <section class="interface"><div class="wrap">
+      <h2>Interface do Gerenciador</h2>
+      <p class="intro">A área Marketplaces apresenta o estado de cada integração e permite adicionar a conta da Shopee.</p>
+      <img class="shot" src="assets/interface-shopee.png" alt="Tela da integração com a Shopee">
+      <div class="note"><strong>Privacidade e segurança:</strong> credenciais e tokens não são exibidos nesta página. O aplicativo armazena as credenciais localmente no Cofre de Credenciais do Windows.</div>
+    </div></section>
+  </main>
+  <footer><div class="wrap">Gerenciador de Anúncios — sistema interno do vendedor</div></footer>
+</body>
+</html>
