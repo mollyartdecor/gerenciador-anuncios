@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Retorno da Shopee</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f8fafc; color: #172033; font: 16px/1.5 "Segoe UI", sans-serif; }
+      main { width: min(520px, calc(100% - 48px)); padding: 32px; border: 1px solid #dbe3ee; border-radius: 12px; background: #fff; box-shadow: 0 8px 30px rgba(30, 50, 80, .08); }
+      h1 { margin-top: 0; font-size: 22px; }
+      p { color: #526176; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="title">Retorno da Shopee recebido</h1>
+      <p id="message">Encaminhando com segurança para o Gerenciador de Custos e Precificação…</p>
+    </main>
+    <script>
+      (() => {
+        const source = new URLSearchParams(window.location.search);
+        const code = source.get("code");
+        const shopId = source.get("shop_id");
+        const error = source.get("error");
+        const local = new URL("http://127.0.0.1:21420/oauth/callback/shopee");
+
+        if (error) local.searchParams.set("error", error);
+        if (code) local.searchParams.set("code", code);
+        if (shopId) local.searchParams.set("shop_id", shopId);
+
+        if ((!code || !shopId) && !error) {
+          document.getElementById("title").textContent = "Retorno incompleto";
+          document.getElementById("message").textContent = "A Shopee não retornou os dados esperados. Volte ao Gerenciador e tente novamente.";
+          return;
+        }
+
+        window.location.replace(local.toString());
+      })();
+    </script>
+  </body>
+</html>
